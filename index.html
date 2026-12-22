@@ -243,6 +243,15 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 
 .org span { color: var(--muted); font-size: 14px; }
 
 
+.vid { margin-top: 26px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.vid video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 12px; background: #0B5262; }
+.vid h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3.6vw, 34px); color: var(--brand); }
+.vid .vtx > p:first-of-type { margin-top: 8px; max-width: 52ch; }
+.vid ol { margin: 16px 0 22px; padding-inline-start: 24px; list-style: persian; }
+.vid li { margin-bottom: 4px; }
+.vid li::marker { color: var(--gold-ink); font-weight: 800; }
+@media (max-width: 700px) { .vid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; } .vid video { max-width: 320px; margin-inline: auto; } }
+
 /* learning cards slideshow */
 .show { margin-top: 26px; }
 .stage { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: pan-y; }
@@ -469,6 +478,16 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     <span class="eyebrow">کارت‌های آموزشی</span>
     <h2>سلامت دیجیتال را بشناسید</h2>
     <p class="lead">پیام‌های کوتاه آموزشی درباره تعیین‌کننده‌های دیجیتال سلامت، به‌عنوان مقدمه‌ای بر موضوع همایش.</p>
+    <div class="vid">
+      <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video-1-poster.jpg" src="videos/ddoh-video-1.mp4" aria-label="ویدئوی آموزشی چطور چکیده بفرستیم"></video>
+      <div class="vtx">
+        <h3>چطور چکیده بفرستیم؟</h3>
+        <p>راهنمای پنج‌مرحله‌ای ارسال چکیده در دو دقیقه، با صدای دکتر فاطمه زارعی، دبیر علمی همایش.</p>
+        <ol><li>دریافت فرم از سایت</li><li>تکمیل مشخصات و انتخاب محور</li><li>نوشتن چکیده در چهار بخش، حداکثر ۳۰۰ کلمه</li><li>ارسال فایل PDF به ایمیل دبیرخانه</li><li>دریافت نتیجه داوری</li></ol>
+        <a class="btn on-surface" href="#call">رفتن به بخش ارسال چکیده</a>
+        <p class="note">ویدئوهای آموزشی بعدی به‌زودی در همین بخش قرار می‌گیرد.</p>
+      </div>
+    </div>
     <div class="show" role="region" aria-roledescription="carousel" aria-label="کارت‌های آموزشی">
       <div class="stage" id="stage" aria-live="polite"></div>
       <div class="ctrls">
