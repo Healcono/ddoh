@@ -215,6 +215,10 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 
 .emailline code { direction: ltr; unicode-bidi: isolate; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 12px; font-size: 15px; }
 .copy { font: inherit; font-size: 13px; padding: 2px 12px; border-radius: 6px; border: 1px solid var(--brand); background: transparent; color: var(--brand); cursor: pointer; }
 
+.deadline { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; background: var(--hero-bg); color: #fff; border-radius: 16px; padding: 16px 24px; }
+.deadline b { font-size: 16px; }
+.deadline span { font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); line-height: 1.5; color: #FFD66B; }
+
 /* people */
 .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
 .box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; }
@@ -514,7 +518,7 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     <span class="eyebrow">پوستر</span>
     <h2>پوستر همایش</h2>
     <div class="poster">
-      <div class="pframe filled" id="pframe" role="img" aria-label="پوستر دومین همایش تعیین‌کننده‌های دیجیتال سلامت (نمونه)"><div id="posterArt" style="position: absolute; top: 0; left: 0; transform-origin: top left; width: 840px; height: 1188px; box-sizing: border-box; overflow: hidden; direction: rtl; display: flex; flex-direction: column; background: #0B5262; color: #FFFFFF; font-family: 'Vazirmatn', Tahoma, sans-serif">
+      <div class="pframe filled" id="pframe" role="img" aria-label="پوستر دومین همایش تعیین‌کننده‌های دیجیتال سلامت "><div id="posterArt" style="position: absolute; top: 0; left: 0; transform-origin: top left; width: 840px; height: 1188px; box-sizing: border-box; overflow: hidden; direction: rtl; display: flex; flex-direction: column; background: #0B5262; color: #FFFFFF; font-family: 'Vazirmatn', Tahoma, sans-serif">
 <div style="flex: 1; min-height: 0; padding: 76px 76px 40px; display: flex; flex-direction: column; position: relative; z-index: 0">
 <div style="display: flex; align-items: center; gap: 20px">
 <span style="font-size: 36px; font-weight: 700; color: #E6B84F">دومین همایش</span>
@@ -555,7 +559,7 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
 </div>
 <div style="flex: 1; padding-inline-start: 24px; border-inline-start: 2px solid rgba(255,255,255,0.3)">
 <div style="font-size: 22px; font-weight: 500; opacity: 0.85">وب‌سایت همایش</div>
-<div style="font-size: 34px; font-weight: 700; line-height: 1.5"><span id="posterSite">به‌زودی</span></div>
+<div style="font-size: 34px; font-weight: 700; line-height: 1.5"><span style="direction: ltr; unicode-bidi: isolate">ddoh.vercel.app</span></div>
 </div>
 </div>
 </div>
@@ -571,8 +575,8 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
 </div></div>
       <div>
         <p class="lead" style="margin-top:0">پوستر همایش را دریافت کنید و برای همکاران و دانشجویان بفرستید.</p>
-        <p class="note">نمونه پوستر: نسخه نهایی برای دانلود به‌زودی قرار می‌گیرد.</p>
-        <div class="cta" style="margin-top:18px"><a class="btn primary" data-link="poster" href="#">دانلود پوستر</a></div>
+        <p class="note">تصویر باکیفیت، مناسب انتشار در کانال‌ها و چاپ.</p>
+        <div class="cta" style="margin-top:18px"><a class="btn primary" data-link="poster" download="DDOH-poster.png" href="files/ddoh-poster.png">دانلود پوستر</a></div>
       </div>
     </div>
   </section>
@@ -581,8 +585,9 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     <span class="eyebrow">فراخوان</span>
     <h2>ارسال چکیده</h2>
     <p class="lead">اگر در یکی از محورهای همایش کار پژوهشی یا اجرایی دارید، چکیده خود را برای کمیته علمی بفرستید.</p>
+    <div class="deadline"><b>مهلت ارسال چکیده</b><span>۱۵ دی تا ۱۵ بهمن ۱۴۰۵</span></div>
     <ol class="steps">
-      <li><b>ارسال چکیده</b><span>تکمیل فرم و تایپ چکیده، تا مهلت: اعلام می‌شود</span></li>
+      <li><b>ارسال چکیده</b><span>تکمیل فرم و ارسال به ایمیل دبیرخانه، از ۱۵ دی تا ۱۵ بهمن ۱۴۰۵</span></li>
       <li><b>داوری</b><span>بررسی توسط کمیته علمی، تا تاریخ: اعلام می‌شود</span></li>
       <li><b>اعلام نتیجه</b><span>اطلاع‌رسانی به ایمیل نویسنده</span></li>
       <li><b>ارسال فایل ارائه</b><span>اسلاید با ایمیل دبیرخانه، تا تاریخ: اعلام می‌شود</span></li>
@@ -670,7 +675,7 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     <div class="faq">
       <details><summary>همایش کجا و چه ساعتی برگزار می‌شود؟</summary><p>همایش چهارشنبه ۲۲ اردیبهشت ۱۴۰۶، از ساعت ۸:۳۰ تا ۱۳، به‌صورت مجازی برگزار می‌شود. روز سه‌شنبه ۲۱ اردیبهشت نیز کارگاه برگزار می‌شود و برنامه آن به‌زودی اعلام می‌شود. لینک ورود از طریق همین صفحه و کانال بله اعلام می‌شود.</p></details>
       <details><summary>چطور ثبت‌نام کنم؟</summary><p>دکمه «ثبت‌نام در همایش» را بزنید و فرم را تکمیل کنید. لینک فرم پس از آماده شدن در همین صفحه فعال می‌شود.</p></details>
-      <details><summary>برای ارائه چکیده چه باید بکنم؟</summary><p>بخش «ارسال چکیده» را ببینید. چکیده در فرم تایپ می‌شود و فایل اسلاید پس از پذیرش با ایمیل دبیرخانه ارسال می‌شود.</p></details>
+      <details><summary>برای ارائه چکیده چه باید بکنم؟</summary><p>بخش «ارسال چکیده» را ببینید. مهلت ارسال از ۱۵ دی تا ۱۵ بهمن ۱۴۰۵ است. چکیده در فرم تایپ می‌شود و فایل اسلاید پس از پذیرش با ایمیل دبیرخانه ارسال می‌شود.</p></details>
       <details><summary>گواهی حضور یا ارائه صادر می‌شود؟</summary><p>جزئیات گواهی و امتیاز بازآموزی پس از قطعی شدن در این صفحه اعلام می‌شود.</p></details>
       <details><summary>اخبار همایش را از کجا دنبال کنم؟</summary><p>از طریق کانال بله همایش. لینک کانال در بخش «ارتباط با ما» همین صفحه است.</p></details>
     </div>
@@ -717,7 +722,7 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     register: "",   // Google Form / Porsline registration link
     abstract: "",   // abstract submission form link
     bale: "https://ble.ir/ddoh2027",       // Bale channel link
-    poster: "",     // https link to the poster file (Drive, site...)
+    poster: "files/ddoh-poster.png",     // https link to the poster file (Drive, site...)
     posterImage: "", // optional data:image/... of the poster, shown as preview
     phone: "",       // Bale channel link
     email: "panelmodares@gmail.com",      // secretariat email, e.g. ddoh@example.com
@@ -971,10 +976,6 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
       }
       btn.disabled = false;
     });
-  })();
-  (function () {
-    var h = location.hostname, el = document.getElementById("posterSite");
-    if (el && h && !/claude|localhost|^[0-9.]+$/.test(h)) { el.textContent = h; el.style.direction = "ltr"; el.style.unicodeBidi = "isolate"; }
   })();
 
   function fa(n) { return Number(n).toLocaleString("fa-IR", { useGrouping: false }); }

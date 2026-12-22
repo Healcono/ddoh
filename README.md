@@ -4,4 +4,5 @@
 
 - `index.html`: کل صفحه. لینک ثبت‌نام، تاریخ و حامیان در بلوک `CONFIG` نزدیک انتهای فایل تنظیم می‌شود.
 - `files/ddoh-abstract-form.docx`: فرم ارسال چکیده
+- `files/ddoh-poster.png`: پوستر همایش
 - `assets/`: لوگوها؛ `fonts/`: وزیرمتن و لاله‌زار (مجوز SIL OFL)
