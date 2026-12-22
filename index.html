@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="دومین همایش تعیین‌کننده‌های دیجیتال سلامت، از شکاف دیجیتال تا عدالت در سلامت. ۲۲ اردیبهشت ۱۴۰۶، مجازی.">
+<meta property="og:title" content="دومین همایش تعیین‌کننده‌های دیجیتال سلامت">
+<meta property="og:description" content="از شکاف دیجیتال تا عدالت در سلامت. ۲۲ اردیبهشت ۱۴۰۶، مجازی.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<title>همایش تعیین‌کننده‌های دیجیتال سلامت</title>
+<style>
+@font-face { font-family: "Vazirmatn"; src: url(fonts/vazirmatn.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Lalezar"; src: url(fonts/lalezar-arabic.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Lalezar"; src: url(fonts/lalezar-latin.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+[hidden] { display: none !important; }
+</style>
+<style>
+/* Layout concept: one long RTL page. A network of dots with one gap bridged in gold is the hero motif (digital divide -> equity). */
+:root {
+  --bg: #F5F9F9;
+  --surface: #FFFFFF;
+  --tint: #E8F1F2;
+  --ink: #1F2A30;
+  --muted: #55666E;
+  --line: #C9DADE;
+  --brand: #0E5E6F;
+  --hero-bg: #0E5E6F;
+  --on-hero: #FFFFFF;
+  --gold: #C9962B;
+  --gold-ink: #8A6212;
+  --btn-ink: #1F2A30;
+  --font-body: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  --font-display: "Lalezar", "Vazirmatn", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1A1F;
+    --surface: #11262C;
+    --tint: #163139;
+    --ink: #E5EEF0;
+    --muted: #9CB1B7;
+    --line: #25444D;
+    --brand: #6CC0D0;
+    --hero-bg: #0E5E6F;
+    --gold: #DDB052;
+    --gold-ink: #E0B85F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1A1F;
+  --surface: #11262C;
+  --tint: #163139;
+  --ink: #E5EEF0;
+  --muted: #9CB1B7;
+  --line: #25444D;
+  --brand: #6CC0D0;
+  --hero-bg: #0E5E6F;
+  --gold: #DDB052;
+  --gold-ink: #E0B85F;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.85;
+  direction: rtl;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--hero-bg); z-index: 20;
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.4; }
+p { margin: 0; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+/* top bar */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  background: var(--hero-bg); color: var(--on-hero);
+  border-bottom: 2px solid var(--gold);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 20px; min-height: 52px; }
+.topbar .name { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.topbar nav { display: flex; gap: 18px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; }
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a { color: var(--on-hero); text-decoration: none; font-size: 14px; white-space: nowrap; opacity: .9; }
+.topbar nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 6px; }
+
+/* hero */
+.hero {
+  background: var(--hero-bg); color: var(--on-hero);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  padding-block: 56px 64px;
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.edition { display: inline-block; color: var(--gold); font-weight: 800; font-size: 18px; letter-spacing: .02em; margin-bottom: 8px; }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 6.4vw, 66px); line-height: 1.3; }
+.hero .sub { font-size: clamp(17px, 2.4vw, 22px); margin-top: 14px; opacity: .95; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; font-weight: 500; }
+.meta span { display: inline-flex; gap: 8px; align-items: center; }
+.meta svg { width: 18px; height: 18px; flex: none; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 26px;
+  border-radius: 6px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid var(--gold);
+}
+.btn.primary { background: var(--gold); color: var(--btn-ink); }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.ghost { background: transparent; color: var(--on-hero); border-color: rgba(255,255,255,.7); }
+.btn.ghost:hover { border-color: #fff; }
+.btn.on-surface { border-color: var(--brand); color: var(--brand); background: transparent; }
+.btn[aria-disabled="true"] { opacity: .8; cursor: not-allowed; }
+.btn[aria-disabled="true"] small { font-weight: 500; font-size: 12px; margin-inline-start: 8px; }
+.hero figure { margin: 0; }
+.hero svg.net { width: 100%; height: auto; display: block; }
+@media (min-width: 821px) { .hero figure { transform: translateY(-30px); } }
+.countdown { display: block; margin-top: 28px; }
+.countdown .cdlabel { font-size: 14px; color: #FFD66B; letter-spacing: .02em; margin-bottom: 10px; text-shadow: 0 0 10px rgba(255,214,107,.7); }
+.countdown .cdrow { display: flex; flex-wrap: wrap; gap: 12px; direction: rtl; }
+.countdown .cd { position: relative; min-width: 84px; padding: 12px 14px 10px; text-align: center; border-radius: 12px; background: rgba(5,30,38,.55); border: 1.5px solid #FFD66B; box-shadow: 0 0 14px rgba(255,214,107,.55), 0 0 34px rgba(255,214,107,.25), inset 0 0 14px rgba(255,214,107,.18); animation: cdpulse 3s ease-in-out infinite; }
+.countdown .cd:nth-child(2) { animation-delay: .4s; } .countdown .cd:nth-child(3) { animation-delay: .8s; } .countdown .cd:nth-child(4) { animation-delay: 1.2s; border-color: #EEF3F5; box-shadow: 0 0 14px rgba(238,243,245,.6), 0 0 34px rgba(238,243,245,.25), inset 0 0 14px rgba(238,243,245,.18); }
+.countdown .cd b { display: block; font-size: 38px; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; text-shadow: 0 0 6px #FFD66B, 0 0 18px #FFD66B, 0 0 36px rgba(255,214,107,.7); }
+.countdown .cd:nth-child(4) b { text-shadow: 0 0 6px #EEF3F5, 0 0 18px #EEF3F5, 0 0 36px rgba(238,243,245,.6); }
+.countdown .cd small { font-size: 13px; color: #EEF3F5; opacity: .95; }
+@keyframes cdpulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) { .countdown .cd { animation: none; } }
+@media (max-width: 480px) { .countdown .cd { min-width: 68px; padding: 10px 8px; } .countdown .cd b { font-size: 30px; } }
+.orgline { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.25); font-size: 14px; opacity: .92; }
+
+/* sections */
+section { padding-block: 64px 8px; scroll-margin-top: 64px; }
+.eyebrow { color: var(--gold-ink); font-weight: 800; font-size: 14px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 4.2vw, 40px); color: var(--brand); margin-top: 2px; }
+.lead { max-width: 68ch; margin-top: 14px; color: var(--ink); }
+.head { padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; margin-bottom: 8px; }
+
+.goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.goal { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+.goal b { color: var(--brand); display: block; margin-bottom: 4px; }
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; padding: 0; list-style: none; }
+.axis { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.axis:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 10px 28px rgba(14,94,111,.18), 0 0 0 1px rgba(201,150,43,.35); }
+.axis .ico { width: 52px; height: 52px; border-radius: 14px; background: var(--hero-bg); color: #FFD66B; display: grid; place-items: center; margin-bottom: 8px; box-shadow: 0 0 16px rgba(255,214,107,.35); }
+.axis .ico svg { width: 28px; height: 28px; filter: drop-shadow(0 0 4px rgba(255,214,107,.8)); }
+.axis .num { position: absolute; top: 8px; inset-inline-end: 16px; font-family: var(--font-display); font-size: 64px; line-height: 1; color: var(--gold); opacity: .28; pointer-events: none; }
+.axis b { font-size: 17px; line-height: 1.6; color: var(--brand); }
+.axis .axd { color: var(--muted); font-size: 14px; line-height: 1.8; }
+@media (max-width: 900px) { .axes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .axes { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .axis { transition: none; } .axis:hover { transform: none; } }
+.sub-h { margin-top: 30px; font-weight: 800; font-size: 18px; }
+
+/* program */
+.program { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(14,94,111,.08); }
+.phead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 16px 22px; background: var(--hero-bg); color: #fff; }
+.phead b { font-size: 17px; margin-inline-end: auto; }
+.phead .chip { font-size: 13px; padding: 3px 14px; border-radius: 999px; border: 1px solid #FFD66B; color: #FFD66B; box-shadow: 0 0 10px rgba(255,214,107,.35); }
+.plist { padding: 10px 14px 14px; position: relative; }
+.row { display: grid; grid-template-columns: 96px 16px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 12px 10px; border-radius: 12px; border: 1px solid transparent; transition: background .2s, border-color .2s; position: relative; }
+.row:hover { background: var(--tint); border-color: var(--line); }
+.row time { display: flex; flex-direction: column; align-items: center; background: var(--tint); border-radius: 10px; padding: 6px 4px; font-variant-numeric: tabular-nums; }
+.row time b { font-size: 17px; color: var(--brand); line-height: 1.4; }
+.row time span { font-size: 12px; color: var(--muted); }
+.row .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--hero-bg); border: 2px solid var(--gold); margin-top: 14px; box-shadow: 0 0 8px rgba(201,150,43,.6); position: relative; z-index: 1; }
+.plist::before { content: ""; position: absolute; top: 28px; bottom: 28px; inset-inline-start: calc(14px + 10px + 96px + 14px + 5px); width: 2px; background: var(--line); }
+.row .body { padding: 6px 4px; }
+.row .t { font-weight: 700; line-height: 1.7; }
+.row .d { color: var(--muted); font-size: 14.5px; }
+.row.key, .row.panel, .row.open { background: var(--bg); border-color: var(--line); }
+.row.key .dot { background: var(--gold); box-shadow: 0 0 12px #FFD66B; }
+.row.panel .dot { background: #6CC0D0; border-color: var(--hero-bg); }
+.row.open .dot { background: var(--hero-bg); border-color: #FFD66B; box-shadow: 0 0 12px #FFD66B; }
+.row.key time { background: var(--hero-bg); } .row.key time b { color: #FFD66B; } .row.key time span { color: #E5EEF0; }
+.row.break { padding-block: 6px; }
+.row.break time { background: transparent; } .row.break time b { font-size: 14px; color: var(--muted); font-weight: 500; } .row.break time span { display: none; }
+.row.break .dot { width: 8px; height: 8px; margin: 9px 2px 0; background: var(--line); border: 0; box-shadow: none; }
+.row.break .t { font-weight: 500; color: var(--muted); font-size: 14px; }
+.row.break .body { border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding: 2px 4px; text-align: center; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 10px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-ink); margin-inline-start: 8px; vertical-align: middle; }
+.note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+
+/* speakers */
+.speakers { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 26px; }
+.sp { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--tint); border: 2px dashed var(--line); display: grid; place-items: center; color: var(--muted); margin-bottom: 8px; }
+.sp b { font-weight: 800; }
+.sp .topic { color: var(--brand); font-size: 15px; }
+.sp .pending { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+/* call */
+.steps { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; counter-increment: s; }
+.steps li::before { content: counter(s, persian); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: #fff; font-weight: 800; margin-bottom: 10px; }
+.steps b { display: block; margin-bottom: 2px; }
+.steps span { color: var(--muted); font-size: 14px; display: block; }
+.rules { margin: 18px 0 0; padding-inline-start: 22px; max-width: 70ch; }
+.rules li { margin-bottom: 6px; }
+.callbox { margin-top: 26px; background: var(--tint); border-radius: 8px; padding: 22px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; }
+.callbox p { max-width: 52ch; }
+.emailline { display: inline-flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.emailline code { direction: ltr; unicode-bidi: isolate; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 2px 12px; font-size: 15px; }
+.copy { font: inherit; font-size: 13px; padding: 2px 12px; border-radius: 6px; border: 1px solid var(--brand); background: transparent; color: var(--brand); cursor: pointer; }
+
+/* people */
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; }
+.box h3 { font-size: 18px; color: var(--brand); margin-bottom: 8px; }
+.box ul { margin: 0; padding-inline-start: 20px; color: var(--muted); }
+.orgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.org { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; gap: 18px; align-items: center; min-width: 0; }
+.logo { width: 104px; height: 104px; flex: none; border: 1px solid var(--line); border-radius: 8px; display: grid; place-items: center; background: #fff; padding: 8px; }
+.logo { overflow: hidden; }
+.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo a { display: block; width: 100%; height: 100%; }
+.sponsors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 16px; margin-top: 26px; }
+.spons { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: var(--ink); min-width: 0; }
+.spons .lg { height: 176px; box-sizing: border-box; background: #fff; display: flex; align-items: center; justify-content: center; padding: 18px; border-bottom: 1px solid var(--line); flex: none; }
+.spons .lg img { max-width: 100%; max-height: 140px; width: auto; height: auto; display: block; }
+.spons .cap { padding: 14px 18px; font-weight: 700; font-size: 15px; line-height: 1.7; }
+.spons .cap span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.spons-note { margin-top: 16px; color: var(--muted); font-size: 15px; }
+.org b { display: block; }
+.org span { color: var(--muted); font-size: 14px; }
+
+
+/* learning cards slideshow */
+.show { margin-top: 26px; }
+.stage { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: pan-y; }
+.card { grid-area: 1 / 1; display: grid; grid-template-columns: 220px minmax(0, 1fr); visibility: hidden; opacity: 0; transition: opacity .35s ease; }
+.card.on { visibility: visible; opacity: 1; }
+.card .side { background: var(--hero-bg); color: #fff; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; border-inline-end: 3px solid var(--gold); }
+.card .num { font-family: var(--font-display); font-size: 64px; line-height: 1; color: var(--gold); }
+.card .kind { font-weight: 700; font-size: 15px; }
+.card .body { padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 3.4vw, 32px); color: var(--brand); }
+.card p { max-width: 62ch; }
+.card .key { background: var(--tint); border-radius: 8px; padding: 12px 16px; font-weight: 500; }
+.card ul { margin: 0; padding-inline-start: 22px; }
+.card li { margin-bottom: 4px; }
+.card .src { color: var(--muted); font-size: 13px; margin-top: auto; }
+.card .more { align-self: flex-start; }
+.ctrls { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+.ctrls .group { display: flex; align-items: center; gap: 8px; }
+.ibtn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--brand); background: transparent; color: var(--brand); display: grid; place-items: center; cursor: pointer; }
+.ibtn:hover { background: var(--tint); }
+.ibtn svg { width: 20px; height: 20px; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--brand); background: transparent; padding: 0; cursor: pointer; }
+.dot[aria-current="true"] { background: var(--gold); border-color: var(--gold); }
+.count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 56px; text-align: center; }
+@media (max-width: 820px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .card .side { flex-direction: row; align-items: center; border-inline-end: 0; border-bottom: 3px solid var(--gold); padding: 14px 20px; }
+  .card .num { font-size: 40px; }
+  .card .body { padding: 20px; }
+}
+
+
+/* poster + contact */
+.poster { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 26px; }
+.pframe { position: relative; aspect-ratio: 840 / 1188; max-width: 100%; border: 2px dashed var(--line); border-radius: 8px; background: var(--surface); display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px; overflow: hidden; }
+.pframe.filled { border: 1px solid var(--line); padding: 0; }
+.pframe img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 26px; }
+.cc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cc h3 { font-size: 15px; color: var(--muted); font-weight: 500; }
+.cc .val { font-weight: 800; font-size: 18px; direction: ltr; unicode-bidi: isolate; text-align: right; overflow-wrap: anywhere; }
+.cc .val.fa { direction: rtl; font-weight: 700; font-size: 16px; }
+.cc .row2 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+.council { margin-top: 26px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 8px; padding: 22px 24px; }
+.council h3 { font-size: 20px; color: var(--brand); margin-bottom: 10px; }
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px 24px; }
+.role { border-inline-start: 3px solid var(--line); padding-inline-start: 14px; }
+.role small { display: block; color: var(--gold-ink); font-weight: 800; font-size: 13px; }
+.role b { display: block; }
+.role span { color: var(--muted); font-size: 14px; }
+@media (max-width: 820px) { .poster { grid-template-columns: minmax(0, 1fr); } .pframe { max-width: 340px; } }
+
+
+.formbox { margin-top: 26px; border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); background: var(--surface); border-radius: 8px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.formbox b { display: block; font-size: 18px; color: var(--brand); }
+.formbox p { color: var(--muted); font-size: 14px; max-width: 56ch; }
+.formbox .btn { border-color: var(--gold); }
+.dlmsg { flex-basis: 100%; font-size: 14px; color: var(--muted); }
+
+/* faq */
+.faq { margin-top: 24px; border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); padding: 4px 4px; }
+summary { cursor: pointer; font-weight: 700; padding: 12px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--gold-ink); font-size: 22px; line-height: 1.3; }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 0 16px; color: var(--muted); max-width: 68ch; }
+
+footer {
+  margin-top: 72px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 36px max(16px, env(safe-area-inset-left, 0px)) calc(36px + env(safe-area-inset-bottom, 0px));
+  background: var(--hero-bg); color: var(--on-hero); border-top: 3px solid var(--gold);
+}
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; }
+footer a { color: var(--on-hero); }
+footer small { opacity: .8; }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero figure { order: -1; max-width: 360px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols, .orgs, .goals { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 78px 12px minmax(0, 1fr); gap: 0 8px; padding: 10px 4px; }
+  .row time b { font-size: 15px; }
+  .plist::before { inset-inline-start: calc(14px + 4px + 78px + 8px + 4px); }
+  .topbar .name { display: none; }
+  section { padding-top: 48px; }
+}
+@media (max-width: 460px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@counter-style persian { system: numeric; symbols: "۰" "۱" "۲" "۳" "۴" "۵" "۶" "۷" "۸" "۹"; }
+.dayhead { display: flex; align-items: center; gap: 16px; margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+.dayhead.main { margin-top: 14px; }
+.dayhead .dn { width: 58px; height: 58px; flex: none; border-radius: 14px; display: grid; place-items: center; font-family: var(--font-display); font-size: 32px; line-height: 1; background: var(--tint); color: var(--brand); }
+.dayhead.main .dn { background: var(--hero-bg); color: #FFD66B; box-shadow: 0 0 16px rgba(255,214,107,.35); }
+.dayhead div { flex: 1; min-width: 0; }
+.dayhead b { display: block; font-size: 17px; line-height: 1.6; }
+.dayhead div span { color: var(--muted); font-size: 14.5px; }
+.dayhead .soon { flex: none; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-ink); }
+.dayhead + .program { margin-top: 14px; }
+.council .mh { margin: 20px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; color: var(--brand); }
+.members { margin: 0; padding-inline-start: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 24px; }
+.members li::marker, .box li::marker { color: var(--gold); }
+.cols { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.box ul.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 28px; }
+.sponsors { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.logo { grid-template-rows: 100%; }
+.logo a { min-height: 0; }
+.cc #mailVal { font-size: 15.5px; }
+.msgform { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.msgform .full, .msgform .mfh { grid-column: 1 / -1; }
+.msgform h3 { font-size: 20px; color: var(--brand); }
+.msgform .mfh p { color: var(--muted); font-size: 14.5px; }
+.msgform label { font-weight: 700; font-size: 14.5px; display: grid; gap: 6px; }
+.msgform input, .msgform textarea { font: inherit; font-weight: 400; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; width: 100%; min-width: 0; }
+.msgform textarea { resize: vertical; }
+.msgform .hp { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.msgform { position: relative; }
+.mfb { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.mfb .btn:disabled { opacity: .6; cursor: progress; }
+#msgOut { flex: 1; min-width: 200px; color: var(--muted); }
+#msgOut.ok { color: var(--brand); font-weight: 700; }
+#msgOut.bad { color: #B3261E; font-weight: 700; }
+:root[data-theme="dark"] #msgOut.bad { color: #FFB4AB; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #msgOut.bad { color: #FFB4AB; } }
+footer .flogos { justify-content: center; gap: 14px; padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,.22); }
+footer .flogos a { width: 112px; height: 96px; background: #fff; border-radius: 12px; padding: 10px; display: grid; place-items: center; }
+footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
+@media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } .members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .msgform { grid-template-columns: minmax(0, 1fr); padding: 18px; } .dayhead { flex-wrap: wrap; } .dayhead div { flex-basis: 60%; } footer .flogos a { width: calc(50% - 7px); } .box ul.two, .roles, .members { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <span class="name">همایش سلامت دیجیتال</span>
+    <nav aria-label="بخش‌های صفحه">
+      <a href="#about">درباره همایش</a>
+      <a href="#learn">آموزش</a>
+      <a href="#program">برنامه</a>
+      <a href="#speakers">سخنرانان</a>
+      <a href="#call">ارسال چکیده</a>
+      <a href="#team">دبیرخانه</a>
+      <a href="#poster">پوستر</a>
+      <a href="#sponsors">حامیان</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#contact">ارتباط با ما</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="edition">دومین همایش</span>
+      <h1>تعیین‌کننده‌های دیجیتال سلامت</h1>
+      <p class="sub">از شکاف دیجیتال تا عدالت در سلامت</p>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>چهارشنبه ۲۲ اردیبهشت ۱۴۰۶</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ساعت ۸:۳۰ تا ۱۳</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>برگزاری مجازی</span>
+      </div>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="cdlabel" id="cd-label">زمان باقی‌مانده تا همایش</div>
+        <div class="cdrow">
+          <div class="cd"><b id="cd-d">۰</b><small>روز</small></div>
+          <div class="cd"><b id="cd-h">۰</b><small>ساعت</small></div>
+          <div class="cd"><b id="cd-m">۰</b><small>دقیقه</small></div>
+          <div class="cd"><b id="cd-s">۰</b><small>ثانیه</small></div>
+        </div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" data-link="register" href="#">ثبت‌نام در همایش</a>
+        <a class="btn ghost" href="#call">ارسال چکیده</a>
+        <a class="btn ghost" href="#contact">ارتباط با ما</a>
+      </div>
+      <p class="orgline">برگزارکنندگان: گروه آموزش بهداشت و ارتقای سلامت دانشکده علوم پزشکی دانشگاه تربیت مدرس و انجمن علمی آموزش بهداشت و ارتقای سلامت ایران</p>
+    </div>
+    <figure>
+      <svg class="net" viewBox="30 0 340 290" id="heroNet" aria-hidden="true">
+        <defs>
+          <filter id="heroGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g filter="url(#heroGlow)">
+          <g id="hEdges"></g>
+          <g id="hLeaf" stroke="#FFD66B" stroke-width="2" stroke-linecap="round" opacity="0">
+            <path d="M200 78 C200 60 204 48 208 40" fill="none"/>
+            <path d="M208 40 C225 12 255 10 268 22 C260 48 232 58 208 40 Z" fill="#FFD66B" fill-opacity="0.25"/>
+          </g>
+          <g id="hNodes"></g>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="about">
+    <span class="eyebrow">درباره همایش</span>
+    <h2>فناوری برای همه یکسان کار نمی‌کند</h2>
+    <p class="lead">تعیین‌کننده‌های دیجیتال سلامت شرایطی هستند که تعیین می‌کنند یک فرد چقدر می‌تواند از خدمات و ابزارهای دیجیتال سلامت سود ببرد: دسترسی و هزینه، سواد دیجیتال، سهولت استفاده، الگوریتم‌ها و داده‌ها. دومین همایش، با تکیه بر دستاوردهای دوره اول، به این پرسش می‌پردازد که چطور سلامت دیجیتال را فراگیر و عادلانه کنیم.</p>
+    <div class="goals">
+      <div class="goal"><b>مفهوم و ابعاد</b>تبیین تفاوت تعیین‌کننده‌های دیجیتال و اجتماعی سلامت و معرفی ابعاد آن</div>
+      <div class="goal"><b>نابرابری در عمل</b>بررسی نمونه‌ها در هوش مصنوعی، تله‌پزشکی و ابزارهای پایش سلامت</div>
+      <div class="goal"><b>گروه‌های در معرض خطر</b>سالمندان، زنان، افراد کم‌درآمد، ساکنان مناطق محروم و افراد دارای معلولیت</div>
+      <div class="goal"><b>توصیه‌های سیاستی</b>تدوین پیشنهادها بر پایه اصول راهنمای سازمان جهانی بهداشت درباره سلامت دیجیتال</div>
+    </div>
+    <p class="sub-h">محورهای همایش</p>
+    <ul class="axes"><li class="axis"><span class="num" aria-hidden="true">۱</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg></span><b>مفهوم و ابعاد تعیین‌کننده‌های دیجیتال سلامت</b><span class="axd">تعریف، ابعاد و نسبت آن با تعیین‌کننده‌های اجتماعی سلامت</span></li><li class="axis"><span class="num" aria-hidden="true">۲</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M9 6h6M9 9h6M9 12h3"/></svg></span><b>سواد سلامت دیجیتال و شکاف دیجیتال</b><span class="axd">چه کسانی از فناوری جا می‌مانند و چرا</span></li><li class="axis"><span class="num" aria-hidden="true">۳</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V3M9 12h.01M15 12h.01M9 15.5h6"/><path d="M3 12v2M21 12v2"/></svg></span><b>هوش مصنوعی، سوگیری و عدالت الگوریتمی</b><span class="axd">وقتی الگوریتم‌ها نابرابری را بازتولید می‌کنند</span></li><li class="axis"><span class="num" aria-hidden="true">۴</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8M22 9v6"/></svg></span><b>آموزش سلامت دیجیتال</b><span class="axd">آموزش مهارت‌های سلامت دیجیتال به مردم، بیماران و کارکنان سلامت</span></li><li class="axis"><span class="num" aria-hidden="true">۵</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>سیاست‌گذاری و حکمرانی سلامت دیجیتال</b><span class="axd">اصول راهنما، آمادگی ملی و حریم خصوصی</span></li><li class="axis"><span class="num" aria-hidden="true">۶</span><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><b>تجربه‌های اجرایی در کشورهای با منابع محدود</b><span class="axd">درس‌هایی از میدان برای تصمیم‌گیران</span></li></ul>
+  </section>
+
+  <section id="learn">
+    <span class="eyebrow">کارت‌های آموزشی</span>
+    <h2>سلامت دیجیتال را بشناسید</h2>
+    <p class="lead">پیام‌های کوتاه آموزشی درباره تعیین‌کننده‌های دیجیتال سلامت، به‌عنوان مقدمه‌ای بر موضوع همایش.</p>
+    <div class="show" role="region" aria-roledescription="carousel" aria-label="کارت‌های آموزشی">
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="ctrls">
+        <div class="group">
+          <button class="ibtn" id="nextBtn" type="button" aria-label="کارت بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="ibtn" id="prevBtn" type="button" aria-label="کارت قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="dots" id="dots"></div>
+        <button class="ibtn" id="playBtn" type="button" aria-label="توقف نمایش خودکار"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="program">
+    <span class="eyebrow">برنامه</span>
+    <h2>یک صبح، پنج ساعت</h2>
+    <p class="lead">برنامه زمانی پیشنهادی همایش. نام سخنرانان و مدیران نشست‌ها پس از قطعی شدن اضافه می‌شود.</p>
+    <div class="dayhead"><span class="dn">۲۱</span><div><b>سه‌شنبه ۲۱ اردیبهشت: روز کارگاه</b><span>کارگاه پیش از همایش. عنوان، مدرسان و ساعت کارگاه به‌زودی اعلام می‌شود.</span></div><span class="soon">برنامه به‌زودی</span></div>
+    <div class="dayhead main"><span class="dn">۲۲</span><div><b>چهارشنبه ۲۲ اردیبهشت: روز اصلی همایش</b><span>سخنرانی‌ها و پنل‌ها، برگزاری مجازی</span></div></div>
+    <div class="program" role="list">
+      <div class="phead"><b>کارتابل برنامه همایش، ۲۲ اردیبهشت</b><span class="chip">همایش مجازی</span><span class="chip">۸:۳۰ تا ۱۳:۰۰</span></div>
+      <div class="plist">
+        <div class="row open" role="listitem"><time><b>۸:۳۰</b><span>تا ۸:۴۵</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">افتتاحیه</div><div class="d">خیرمقدم و معرفی همایش</div></div></div></div>
+        <div class="row key" role="listitem"><time><b>۸:۴۵</b><span>تا ۹:۱۵</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">سخنرانی کلیدی: مفهوم تعیین‌کننده‌های دیجیتال سلامت<span class="tag">کلیدی</span></div><div class="d">تعریف، ابعاد و نسبت آن با تعیین‌کننده‌های اجتماعی سلامت</div></div></div></div>
+        <div class="row " role="listitem"><time><b>۹:۱۵</b><span>تا ۹:۳۵</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">آمادگی دیجیتال ملی و راهبرد یکپارچه</div><div class="d">تعهد ملی، برنامه اقدام و حکمرانی</div></div></div></div>
+        <div class="row break" role="listitem"><time><b>۹:۳۵</b><span>تا ۹:۵۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div class="t">استراحت</div></div></div>
+        <div class="row " role="listitem"><time><b>۹:۵۰</b><span>تا ۱۰:۲۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">هوش مصنوعی و سوگیری در سلامت</div><div class="d">مرور نمونه‌ها و راهکارها</div></div></div></div>
+        <div class="row panel" role="listitem"><time><b>۱۰:۲۰</b><span>تا ۱۰:۴۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">پنل: سواد دیجیتال و دسترسی منصفانه<span class="tag">پنل</span></div><div class="d">سه پنلیست</div></div></div></div>
+        <div class="row break" role="listitem"><time><b>۱۰:۴۰</b><span>تا ۱۱:۰۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div class="t">استراحت</div></div></div>
+        <div class="row " role="listitem"><time><b>۱۱:۰۰</b><span>تا ۱۱:۳۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">تله‌پزشکی و افراد دارای معلولیت</div><div class="d">موانع دسترسی و طراحی فراگیر</div></div></div></div>
+        <div class="row panel" role="listitem"><time><b>۱۱:۳۰</b><span>تا ۱۲:۲۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">پنل و پرسش‌وپاسخ: کشورهای کمتر توسعه‌یافته و منابع محدود<span class="tag">پنل</span></div><div class="d">سه پنلیست</div></div></div></div>
+        <div class="row " role="listitem"><time><b>۱۲:۲۰</b><span>تا ۱۲:۴۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">جمع‌بندی و توصیه‌های نهایی</div></div></div></div>
+        <div class="row open" role="listitem"><time><b>۱۲:۴۰</b><span>تا ۱۳:۰۰</span></time><i class="dot" aria-hidden="true"></i><div class="body"><div><div class="t">اختتامیه</div><div class="d">تشکر و معرفی بیانیه پایانی</div></div></div></div>
+      </div>
+    </div>
+    <p class="note">این برنامه ممکن است تا زمان همایش اصلاح شود.</p>
+  </section>
+
+  <section id="speakers">
+    <span class="eyebrow">سخنرانان</span>
+    <h2>سخنرانان همایش</h2>
+    <p class="lead">فهرست سخنرانان پس از تأیید نهایی در این بخش قرار می‌گیرد.</p>
+    <div class="speakers">
+      <div class="sp"><div class="avatar" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><b>سخنران کلیدی</b><span class="topic">مفهوم تعیین‌کننده‌های دیجیتال سلامت</span><span class="pending">به‌زودی اعلام می‌شود</span></div>
+      <div class="sp"><div class="avatar" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><b>سخنران</b><span class="topic">آمادگی دیجیتال ملی و حکمرانی</span><span class="pending">به‌زودی اعلام می‌شود</span></div>
+      <div class="sp"><div class="avatar" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><b>سخنران</b><span class="topic">هوش مصنوعی و سوگیری در سلامت</span><span class="pending">به‌زودی اعلام می‌شود</span></div>
+      <div class="sp"><div class="avatar" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><b>سخنران</b><span class="topic">تله‌پزشکی و افراد دارای معلولیت</span><span class="pending">به‌زودی اعلام می‌شود</span></div>
+    </div>
+  </section>
+
+  <section id="poster">
+    <span class="eyebrow">پوستر</span>
+    <h2>پوستر همایش</h2>
+    <div class="poster">
+      <div class="pframe filled" id="pframe" role="img" aria-label="پوستر دومین همایش تعیین‌کننده‌های دیجیتال سلامت (نمونه)"><div id="posterArt" style="position: absolute; top: 0; left: 0; transform-origin: top left; width: 840px; height: 1188px; box-sizing: border-box; overflow: hidden; direction: rtl; display: flex; flex-direction: column; background: #0B5262; color: #FFFFFF; font-family: 'Vazirmatn', Tahoma, sans-serif">
+<div style="flex: 1; min-height: 0; padding: 76px 76px 40px; display: flex; flex-direction: column; position: relative; z-index: 0">
+<div style="display: flex; align-items: center; gap: 20px">
+<span style="font-size: 36px; font-weight: 700; color: #E6B84F">دومین همایش</span>
+</div>
+<h1 style="white-space: nowrap; margin: 28px 0 0; font-family: 'Lalezar', 'Vazirmatn', Tahoma, sans-serif; font-weight: 400; font-size: 116px; line-height: 1.2; color: #FFFFFF">تعیین‌کننده‌های<br>دیجیتال سلامت</h1>
+<p style="margin: 22px 0 0; font-size: 32px; font-weight: 500; line-height: 1.6; color: #FFFFFF; text-align: center">از شکاف دیجیتال تا عدالت در سلامت</p>
+<div style="position: absolute; inset: 0; z-index: -1; display: flex; align-items: center; justify-content: center; opacity: 0.4; pointer-events: none">
+<svg viewBox="0 0 400 300" style="width: 770px; height: auto; flex: none" aria-hidden="true">
+<defs>
+<filter id="glowPoster" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#glowPoster)">
+<g stroke="#F2F6F8" stroke-opacity="0.75" stroke-width="1.6" fill="none" stroke-linejoin="round">
+<path d="M200 78 L150 60 L110 78 L82 118 L78 168 L95 216 L125 254 L160 274 L200 264 L240 274 L275 254 L305 216 L322 168 L318 118 L290 78 L250 60 Z"/>
+</g>
+<g stroke="#FFD66B" stroke-opacity="0.8" stroke-width="1.3" fill="none">
+<path d="M200 78 L200 128 M150 60 L145 125 M250 60 L255 125 M200 128 L145 125 M200 128 L255 125 M110 78 L145 125 M290 78 L255 125 M145 125 L125 185 M255 125 L275 185 M82 118 L125 185 M78 168 L125 185 M318 118 L275 185 M322 168 L275 185 M125 185 L200 180 M275 185 L200 180 M200 128 L200 180 M145 125 L200 180 M255 125 L200 180 M95 216 L125 185 M305 216 L275 185 M95 216 L165 235 M305 216 L235 235 M125 185 L165 235 M275 185 L235 235 M200 180 L165 235 M200 180 L235 235 M125 254 L165 235 M275 254 L235 235 M160 274 L165 235 M240 274 L235 235 M200 264 L165 235 M200 264 L235 235"/>
+</g>
+<g stroke="#FFD66B" stroke-width="2" fill="#FFD66B" fill-opacity="0.25" stroke-linecap="round">
+<path d="M200 78 C200 60 204 48 208 40" fill="none"/>
+<path d="M208 40 C225 12 255 10 268 22 C260 48 232 58 208 40 Z"/>
+</g>
+<g fill="#FFD66B">
+<circle cx="200" cy="78" r="5.5"/><circle cx="110" cy="78" r="5.5"/><circle cx="78" cy="168" r="5.5"/><circle cx="125" cy="254" r="5.5"/><circle cx="200" cy="264" r="5.5"/><circle cx="275" cy="254" r="5.5"/><circle cx="322" cy="168" r="5.5"/><circle cx="290" cy="78" r="5.5"/>
+<circle cx="200" cy="128" r="4.5"/><circle cx="125" cy="185" r="4.5"/><circle cx="275" cy="185" r="4.5"/><circle cx="268" cy="22" r="4.5"/>
+</g>
+<g fill="#EEF3F5">
+<circle cx="150" cy="60" r="5.5"/><circle cx="82" cy="118" r="5.5"/><circle cx="95" cy="216" r="5.5"/><circle cx="160" cy="274" r="5.5"/><circle cx="240" cy="274" r="5.5"/><circle cx="305" cy="216" r="5.5"/><circle cx="318" cy="118" r="5.5"/><circle cx="250" cy="60" r="5.5"/>
+<circle cx="145" cy="125" r="4.5"/><circle cx="255" cy="125" r="4.5"/><circle cx="200" cy="180" r="4.5"/><circle cx="165" cy="235" r="4.5"/><circle cx="235" cy="235" r="4.5"/>
+</g>
+</g>
+</svg>
+</div>
+<div style="display: flex; align-items: stretch; border-top: 2px solid #E6B84F; padding-top: 28px; margin-top: auto">
+<div style="flex: 1; padding-inline-end: 24px">
+<div style="font-size: 22px; font-weight: 500; opacity: 0.85">زمان</div>
+<div style="font-size: 34px; font-weight: 700; line-height: 1.5">۲۲ اردیبهشت ۱۴۰۶</div>
+</div>
+<div style="flex: 1; padding-inline-start: 24px; border-inline-start: 2px solid rgba(255,255,255,0.3)">
+<div style="font-size: 22px; font-weight: 500; opacity: 0.85">وب‌سایت همایش</div>
+<div style="font-size: 34px; font-weight: 700; line-height: 1.5"><span id="posterSite">به‌زودی</span></div>
+</div>
+</div>
+</div>
+<div style="background: #FFFFFF; color: #1F2A30; padding: 30px 76px; display: flex; align-items: center; gap: 36px">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 20px; font-weight: 700; color: #0B5262">برگزارکنندگان</div>
+<div style="margin-top: 6px; font-size: 22px; font-weight: 500; line-height: 1.7">گروه آموزش بهداشت و ارتقای سلامت دانشگاه تربیت مدرس و انجمن علمی آموزش بهداشت و ارتقای سلامت ایران</div>
+<div style="margin-top: 10px; font-size: 20px; line-height: 1.6; color: #3D4C54">اطلاعات بیشتر و ثبت‌نام: کانال بله <span style="direction: ltr; unicode-bidi: isolate; font-weight: 700; color: #0B5262">ble.ir/ddoh2027</span></div>
+</div>
+<img src="assets/logo-tmu.png" alt="لوگوی دانشگاه تربیت مدرس" style="height: 120px; width: auto; display: block; flex: none">
+<img src="assets/logo-anjoman.png" alt="لوگوی انجمن علمی آموزش بهداشت و ارتقای سلامت ایران" style="height: 150px; width: auto; display: block; flex: none">
+</div>
+</div></div>
+      <div>
+        <p class="lead" style="margin-top:0">پوستر همایش را دریافت کنید و برای همکاران و دانشجویان بفرستید.</p>
+        <p class="note">نمونه پوستر: نسخه نهایی برای دانلود به‌زودی قرار می‌گیرد.</p>
+        <div class="cta" style="margin-top:18px"><a class="btn primary" data-link="poster" href="#">دانلود پوستر</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="call">
+    <span class="eyebrow">فراخوان</span>
+    <h2>ارسال چکیده</h2>
+    <p class="lead">اگر در یکی از محورهای همایش کار پژوهشی یا اجرایی دارید، چکیده خود را برای کمیته علمی بفرستید.</p>
+    <ol class="steps">
+      <li><b>ارسال چکیده</b><span>تکمیل فرم و تایپ چکیده، تا مهلت: اعلام می‌شود</span></li>
+      <li><b>داوری</b><span>بررسی توسط کمیته علمی، تا تاریخ: اعلام می‌شود</span></li>
+      <li><b>اعلام نتیجه</b><span>اطلاع‌رسانی به ایمیل نویسنده</span></li>
+      <li><b>ارسال فایل ارائه</b><span>اسلاید با ایمیل دبیرخانه، تا تاریخ: اعلام می‌شود</span></li>
+    </ol>
+    <ul class="rules">
+      <li>فرم Word را دانلود کنید، چکیده را در همان فایل تایپ کنید، به‌صورت PDF ذخیره کنید و به ایمیل دبیرخانه بفرستید.</li>
+      <li>متن چکیده حداکثر ۳۰۰ کلمه و شامل چهار بخش باشد: هدف، روش، یافته‌ها یا پیام اصلی، و نتیجه‌گیری و کاربرد.</li>
+      <li>عنوان و سه کلیدواژه را به فارسی و انگلیسی بنویسید.</li>
+      <li>موضوع ایمیل: «چکیده همایش – نام نویسنده مسئول». ایمیل بدون موضوع و پیوست بررسی نمی‌شود.</li>
+      <li>چکیده‌های پذیرفته‌شده در کتاب چکیده‌های همایش (الکترونیکی) منتشر می‌شود.</li>
+      <li>زمان هر ارائه ۲۰ دقیقه به‌همراه ۵ دقیقه پرسش‌وپاسخ است.</li>
+      <li>معیارهای داوری: ارتباط با محورها، نوآوری، روشنی هدف و روش، و کاربردپذیری برای سیاست‌گذاری یا عمل.</li>
+    </ul>
+    <div class="formbox">
+      <div>
+        <b>فرم ارسال چکیده (Word)</b>
+        <p>فرم را دانلود کنید، در همان فایل تایپ کنید، به‌صورت PDF ذخیره کنید و برای دبیرخانه ایمیل بفرستید. فونت فایل بی‌نازنین و متن‌ها راست‌به‌چپ است.</p>
+      </div>
+      <button class="btn primary" id="dlForm" type="button">دانلود فرم چکیده</button>
+      <p class="dlmsg" id="dlMsg" role="status"></p>
+    </div>
+    <div class="callbox">
+      <p>پرسش درباره فراخوان یا ارسال اسلاید و متن کامل؟ به ایمیل دبیرخانه بنویسید.</p>
+      <div class="emailline">
+        <code id="emailText">به‌زودی اعلام می‌شود</code>
+        <button class="copy" id="copyBtn" type="button" hidden>کپی</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <span class="eyebrow">دبیرخانه</span>
+    <h2>برگزارکنندگان و کمیته‌ها</h2>
+    <div class="orgs">
+      <div class="org"><div class="logo"><a href="https://modares.ac.ir/" target="_blank" rel="noopener" aria-label="لوگوی دانشگاه تربیت مدرس"><img alt="لوگوی دانشگاه تربیت مدرس" src="assets/logo-tmu.png"></a></div><div><b>دانشگاه تربیت مدرس</b><span>دانشکده علوم پزشکی، گروه آموزش بهداشت و ارتقای سلامت</span></div></div>
+      <div class="org"><div class="logo"><a href="https://ihepsa.ir/" target="_blank" rel="noopener" aria-label="لوگوی انجمن علمی آموزش بهداشت و ارتقای سلامت ایران"><img alt="لوگوی انجمن علمی آموزش بهداشت و ارتقای سلامت ایران" src="assets/logo-anjoman.png"></a></div><div><b>انجمن علمی آموزش بهداشت و ارتقای سلامت ایران</b><span>برگزارکننده مشترک</span></div></div>
+    </div>
+    <div class="council">
+      <h3>شورای سیاست‌گذاری</h3>
+      <div class="roles">
+        <div class="role"><small>رئیس همایش</small><b>دکتر منصوره موحدین</b><span>رئیس دانشکده علوم پزشکی دانشگاه تربیت مدرس</span></div>
+        <div class="role"><small>رئیس انجمن علمی</small><b>دکتر حمید اله‌وردی‌پور</b><span>رئیس انجمن علمی آموزش بهداشت و ارتقای سلامت ایران</span></div>
+        <div class="role"><small>دبیر علمی</small><b>دکتر فاطمه زارعی</b><span>دانشیار دانشکده علوم پزشکی دانشگاه تربیت مدرس</span></div>
+        <div class="role"><small>دبیر اجرایی</small><b>دکتر حسن شهبازی</b><span>استادیار دانشکده علوم پزشکی دانشگاه تربیت مدرس</span></div>
+      </div>
+      <h4 class="mh">اعضای شورای سیاست‌گذاری</h4>
+      <ul class="members"><li>دکتر فضل‌الله غفرانی‌پور</li><li>دکتر اکبر بابایی حیدرآبادی</li><li>دکتر ایرج ضاربان</li><li>دکتر محمد واحدیان شاهرودی</li><li>دکتر مریم سراج</li><li>دکتر مجید براتی</li></ul>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>کمیته علمی</h3><ul class="two">
+        <li>دکتر حمید اله‌وردی‌پور</li>
+        <li>دکتر فاطمه زارعی</li>
+        <li>دکتر فضل‌الله غفرانی‌پور</li>
+        <li>دکتر علیرضا حیدرنیا</li>
+        <li>دکتر فرخنده امین‌شکروی</li>
+        <li>دکتر صدیقه‌سادات طوافیان</li>
+        <li>دکتر پریسا مولایی</li>
+        <li>دکتر اکبر بابایی حیدرآبادی</li>
+        <li>دکتر الهام مسرت</li>
+        <li>دکتر مجید براتی</li>
+        <li>دکتر طاها صمد سلطانی</li>
+        <li>دکتر احسان طوفانی‌نژاد</li>
+        <li>دکتر علی‌اصغر صفایی</li>
+        <li>دکتر عیسی محمدی</li>
+      </ul></div>
+      <div class="box"><h3>کمیته اجرایی</h3><ul><li>دبیر اجرایی: دکتر حسن شهبازی</li><li>اعضا: به‌زودی اعلام می‌شود</li></ul></div>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <span class="eyebrow">حامیان</span>
+    <h2>حامیان همایش</h2>
+    <div class="sponsors" id="sponsorGrid">
+      <div class="slot">لوگوی حامی</div>
+      <div class="slot">لوگوی حامی</div>
+      <div class="slot">لوگوی حامی</div>
+      <div class="slot">لوگوی حامی</div>
+    </div>
+    <p class="spons-note" id="sponsNote">برای حمایت از همایش با دبیرخانه تماس بگیرید.</p>
+  </section>
+
+  <section id="faq">
+    <span class="eyebrow">پرسش‌های متداول</span>
+    <h2>پیش از ثبت‌نام</h2>
+    <div class="faq">
+      <details><summary>همایش کجا و چه ساعتی برگزار می‌شود؟</summary><p>همایش چهارشنبه ۲۲ اردیبهشت ۱۴۰۶، از ساعت ۸:۳۰ تا ۱۳، به‌صورت مجازی برگزار می‌شود. روز سه‌شنبه ۲۱ اردیبهشت نیز کارگاه برگزار می‌شود و برنامه آن به‌زودی اعلام می‌شود. لینک ورود از طریق همین صفحه و کانال بله اعلام می‌شود.</p></details>
+      <details><summary>چطور ثبت‌نام کنم؟</summary><p>دکمه «ثبت‌نام در همایش» را بزنید و فرم را تکمیل کنید. لینک فرم پس از آماده شدن در همین صفحه فعال می‌شود.</p></details>
+      <details><summary>برای ارائه چکیده چه باید بکنم؟</summary><p>بخش «ارسال چکیده» را ببینید. چکیده در فرم تایپ می‌شود و فایل اسلاید پس از پذیرش با ایمیل دبیرخانه ارسال می‌شود.</p></details>
+      <details><summary>گواهی حضور یا ارائه صادر می‌شود؟</summary><p>جزئیات گواهی و امتیاز بازآموزی پس از قطعی شدن در این صفحه اعلام می‌شود.</p></details>
+      <details><summary>اخبار همایش را از کجا دنبال کنم؟</summary><p>از طریق کانال بله همایش. لینک کانال در بخش «ارتباط با ما» همین صفحه است.</p></details>
+    </div>
+  </section>
+  <section id="contact">
+    <span class="eyebrow">ارتباط با ما</span>
+    <h2>با دبیرخانه همایش در تماس باشید</h2>
+    <div class="contacts">
+      <div class="cc"><h3>تلفن دبیرخانه</h3><div class="val" id="phoneVal">۰۲۱۸۲۸۸۴۵۴۶-۴۸۶۸</div><div class="row2"><button class="copy" type="button" data-copy="02182884546-4868">کپی شماره</button></div></div>
+      <div class="cc"><h3>ایمیل</h3><div class="val" id="mailVal">به‌زودی اعلام می‌شود</div><div class="row2"><button class="copy" type="button" id="mailCopy" hidden>کپی ایمیل</button></div></div>
+      <div class="cc"><h3>کانال بله</h3><div class="val fa">اخبار و اطلاعیه‌های همایش</div><div class="row2"><a class="btn on-surface" data-link="bale" href="#">ورود به کانال</a></div></div>
+      <div class="cc"><h3>نشانی دبیرخانه</h3><div class="val fa">دانشگاه تربیت مدرس، دانشکده علوم پزشکی، گروه آموزش بهداشت و ارتقای سلامت</div></div>
+    </div>
+    <form class="msgform" id="msgForm" action="https://formspree.io/f/xeakpoyn" method="POST">
+      <div class="mfh"><h3>ارسال پیام به دبیرخانه</h3><p>پیام شما مستقیم به ایمیل دبیرخانه می‌رسد و پاسخ به ایمیلی که وارد می‌کنید فرستاده می‌شود.</p></div>
+      <label>نام و نام خانوادگی<input name="name" type="text" autocomplete="name" required maxlength="120"></label>
+      <label>ایمیل شما<input name="email" type="email" dir="ltr" autocomplete="email" required maxlength="160"></label>
+      <label class="full">موضوع<input name="subject" type="text" required maxlength="160"></label>
+      <label class="full">متن پیام<textarea name="message" rows="5" required maxlength="4000"></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full mfb"><button class="btn primary" type="submit" id="msgBtn">ارسال پیام</button><p id="msgOut" role="status"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap flogos" id="footLogos" aria-label="برگزارکنندگان و حامیان"></div>
+  <div class="wrap">
+    <div>
+      <b>دومین همایش تعیین‌کننده‌های دیجیتال سلامت</b><br>
+      <small>دانشگاه تربیت مدرس و انجمن علمی آموزش بهداشت و ارتقای سلامت ایران</small>
+    </div>
+    <div>
+      <a href="#contact">ارتباط با ما</a><br>
+      <small>۲۲ اردیبهشت ۱۴۰۶، مجازی</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function orgLogo(alt) { var i = document.querySelector('.org img[alt="' + alt + '"]'); return i ? i.getAttribute("src") : ""; }
+  // ---- Fill these in when ready. Leave "" for "coming soon". ----
+  var CONFIG = {
+    register: "",   // Google Form / Porsline registration link
+    abstract: "",   // abstract submission form link
+    bale: "https://ble.ir/ddoh2027",       // Bale channel link
+    poster: "",     // https link to the poster file (Drive, site...)
+    posterImage: "", // optional data:image/... of the poster, shown as preview
+    phone: "",       // Bale channel link
+    email: "panelmodares@gmail.com",      // secretariat email, e.g. ddoh@example.com
+    sponsors: [
+      { name: "دانشگاه تربیت مدرس", url: "https://modares.ac.ir/", sub: "دانشکده علوم پزشکی، گروه آموزش بهداشت و ارتقای سلامت", logo: orgLogo("لوگوی دانشگاه تربیت مدرس") },
+      { name: "انجمن علمی آموزش بهداشت و ارتقای سلامت ایران", url: "https://ihepsa.ir/", sub: "", logo: orgLogo("لوگوی انجمن علمی آموزش بهداشت و ارتقای سلامت ایران") },
+      { name: "واحد ترجمان دانش", url: "https://ktetmu.vercel.app/", sub: "دانشکده علوم پزشکی، دانشگاه تربیت مدرس", logo: "assets/sponsor-tarjoman.png" },
+      { name: "مرکز پژوهشی سلامت و سبک زندگی", url: "https://crc.modares.ac.ir/crc", sub: "دانشگاه تربیت مدرس", logo: "assets/sponsor-lifestyle.png" }
+    ],   // add more: {name, sub, logo (data URI), url (optional)}
+    formUrl: "files/ddoh-abstract-form.docx",    // optional https link to the form file; used if downloads are unavailable
+    eventStart: "2027-05-12T08:30:00+03:30"  // 22 Ordibehesht 1406, 08:30 Tehran
+  };
+
+  document.querySelectorAll("[data-link]").forEach(function (a) {
+    var url = CONFIG[a.getAttribute("data-link")];
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else {
+      a.setAttribute("aria-disabled", "true");
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+      if (a.classList.contains("btn")) { a.title = "لینک به‌زودی اعلام می‌شود"; a.insertAdjacentHTML("beforeend", "<small>(به‌زودی)</small>"); }
+    }
+  });
+
+  if (CONFIG.email) {
+    document.getElementById("emailText").textContent = CONFIG.email;
+    var cb = document.getElementById("copyBtn");
+    cb.hidden = false;
+    cb.addEventListener("click", function () {
+      var done = function () { cb.textContent = "کپی شد"; setTimeout(function () { cb.textContent = "کپی"; }, 1600); };
+      try { navigator.clipboard.writeText(CONFIG.email).then(done, function () {}); } catch (e) {}
+    });
+  }
+
+  if (CONFIG.sponsors && CONFIG.sponsors.length) {
+    var g = document.getElementById("sponsorGrid"); g.textContent = "";
+    CONFIG.sponsors.forEach(function (sp) {
+      var el = document.createElement(sp.url ? "a" : "div"); el.className = "spons";
+      if (sp.url) { el.href = sp.url; el.target = "_blank"; el.rel = "noopener"; }
+      var lg = document.createElement("div"); lg.className = "lg";
+      var im = document.createElement("img"); im.src = sp.logo; im.alt = "لوگوی " + sp.name; lg.appendChild(im);
+      var cap = document.createElement("div"); cap.className = "cap"; cap.textContent = sp.name;
+      if (sp.sub) { var sb = document.createElement("span"); sb.textContent = sp.sub; cap.appendChild(sb); }
+      el.appendChild(lg); el.appendChild(cap); g.appendChild(el);
+      var fl = document.createElement("a"); fl.href = sp.url || "#sponsors"; if (sp.url) { fl.target = "_blank"; fl.rel = "noopener"; }
+      var fi = document.createElement("img"); fi.src = sp.logo; fi.alt = sp.name; fl.appendChild(fi); document.getElementById("footLogos").appendChild(fl);
+    });
+  }
+
+  // ---- Learning cards. Add or edit cards here; set url to show a "more" button on that card. ----
+  var SRC = "منبع: Chidambaram و همکاران، PLOS Digital Health، ۲۰۲۴";
+  var CARDS = [
+    { kind: "مفهوم", title: "تعیین‌کننده‌های دیجیتال سلامت چیست؟",
+      text: "عوامل ذاتی خود فناوری که بر نابرابری‌های اجتماعی-جمعیتی، نابرابری در سلامت و مشکلات دسترسی، مقرون‌به‌صرفه بودن و کیفیت مراقبت اثر می‌گذارند.",
+      key: "پرسش اصلی: فناوری برای همه یکسان کار می‌کند؟", src: SRC, url: "" },
+    { kind: "ابعاد", title: "ابعاد تعیین‌کننده‌های دیجیتال سلامت",
+      list: ["سهولت استفاده و سودمندی", "تعاملی بودن", "سواد دیجیتال", "دسترسی، در دسترس بودن و مقرون‌به‌صرفه بودن", "سوگیری الگوریتمی و شخصی‌سازی فناوری", "فقر داده و عدم تقارن اطلاعات"],
+      src: SRC, url: "" },
+    { kind: "مقایسه", title: "تفاوت با تعیین‌کننده‌های اجتماعی سلامت",
+      text: "تعیین‌کننده‌های اجتماعی به عوامل بیرونی مثل درآمد و آموزش مربوط‌اند. تعیین‌کننده‌های دیجیتال به خود فناوری مربوط‌اند.",
+      key: "مثال: توان خرید نسخه پیشرفته یک ابزار، عامل اجتماعی است. وجود نسخه‌های متفاوت از همان ابزار، عامل دیجیتال است.", src: SRC, url: "" },
+    { kind: "سواد", title: "سواد سلامت دیجیتال",
+      text: "توانایی یافتن، فهمیدن، ارزیابی و به‌کارگیری اطلاعات سلامت از منابع الکترونیکی. سواد دیجیتال پایین‌تر معمولاً با گروه‌هایی هم‌پوشانی دارد که پیش از آن هم از نابرابری اجتماعی آسیب می‌بینند.",
+      key: "مثال: در یک کمپین پیامکی ایدز در اوگاندا، مشارکت مردان دو برابر زنان بود.", src: SRC, url: "" },
+    { kind: "هزینه", title: "کنار ماندن از دنیای دیجیتال هزینه دارد",
+      text: "گزارشی در بریتانیا برآورد کرده است که بیش از ۱۱ میلیون نفر مهارت‌های دیجیتال پایه را ندارند و این شکاف به بیش از ۲۲ میلیارد پوند زیان منجر می‌شود.",
+      key: "در همان کشور، مالکیت گوشی هوشمند میان پردرآمدترین و کم‌درآمدترین گروه‌ها حدود ۲۰ درصد تفاوت دارد.", src: SRC, url: "" },
+    { kind: "تله‌پزشکی", title: "تله‌پزشکی و افراد دارای معلولیت",
+      text: "تله‌پزشکی اغلب برای فرد متوسط طراحی شده است. صفحه‌خوان، زبان اشاره، زیرنویس، بزرگ‌نمایی و کنتراست مناسب برای همه کاربران لازم است.",
+      key: "فقط در آمریکا بیش از ۶۱ میلیون نفر دارای معلولیت‌اند.", src: SRC, url: "" },
+    { kind: "هوش مصنوعی", title: "سوگیری در هوش مصنوعی سلامت",
+      text: "سوگیری می‌تواند در هر مرحله وارد شود:",
+      list: ["انتخاب مسئله", "گردآوری داده", "تعریف پیامد", "توسعه الگوریتم", "پایش پس از به‌کارگیری"],
+      key: "مثال: بودجه پژوهش برای کم‌خونی داسی‌شکل ۳٫۵ برابر کمتر از فیبروز کیستیک بوده است.", src: SRC, url: "" },
+    { kind: "راهنمای جهانی", title: "چهار اصل راهنمای سلامت دیجیتال",
+      list: ["تصمیم و تعهد هر کشور برای نهادینه کردن سلامت دیجیتال", "راهبرد یکپارچه، برنامه اقدام هزینه‌دار و حکمرانی قوی", "استفاده مناسب از فناوری: عدالت در دسترسی، ایمنی و قابلیت همکاری", "توجه به موانع کشورهای کمتر توسعه‌یافته"],
+      src: "منبع: اصول راهنمای سازمان جهانی بهداشت برای سلامت دیجیتال", url: "" }
+  ];
+
+  (function () {
+    var stage = document.getElementById("stage"), dots = document.getElementById("dots");
+    var count = document.getElementById("count"), cur = 0, timer = null, playing = false;
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+    function faN(n) { return Number(n).toLocaleString("fa-IR", { useGrouping: false }); }
+    CARDS.forEach(function (c, i) {
+      var card = el("article", "card"); card.setAttribute("aria-roledescription", "slide"); card.setAttribute("aria-label", faN(i + 1) + " از " + faN(CARDS.length));
+      var side = el("div", "side"); side.appendChild(el("div", "num", faN(i + 1))); side.appendChild(el("div", "kind", c.kind));
+      var body = el("div", "body"); body.appendChild(el("h3", "", c.title));
+      if (c.text) body.appendChild(el("p", "", c.text));
+      if (c.list) { var ul = el("ul"); c.list.forEach(function (t) { ul.appendChild(el("li", "", t)); }); body.appendChild(ul); }
+      if (c.key) body.appendChild(el("div", "key", c.key));
+      if (c.url) { var a = el("a", "btn on-surface more", "بیشتر بخوانید"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; body.appendChild(a); }
+      if (c.src) body.appendChild(el("div", "src", c.src));
+      card.appendChild(side); card.appendChild(body); stage.appendChild(card);
+      var d = el("button", "dot"); d.type = "button"; d.setAttribute("aria-label", "کارت " + faN(i + 1)); d.addEventListener("click", function () { go(i, true); }); dots.appendChild(d);
+    });
+    function go(i, user) {
+      cur = (i + CARDS.length) % CARDS.length;
+      Array.prototype.forEach.call(stage.children, function (c, k) { c.classList.toggle("on", k === cur); c.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute("aria-current", k === cur ? "true" : "false"); });
+      count.textContent = faN(cur + 1) + " از " + faN(CARDS.length);
+      if (user && playing) { stop(); start(); }
+    }
+    var playBtn = document.getElementById("playBtn"), playIcon = document.getElementById("playIcon");
+    function start() { playing = true; timer = setInterval(function () { go(cur + 1); }, 9000); playBtn.setAttribute("aria-label", "توقف نمایش خودکار"); playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'; }
+    function stop() { playing = false; clearInterval(timer); playBtn.setAttribute("aria-label", "شروع نمایش خودکار"); playIcon.innerHTML = '<path d="M7 4.5v15l12-7.5z"/>'; }
+    document.getElementById("nextBtn").addEventListener("click", function () { go(cur + 1, true); });
+    document.getElementById("prevBtn").addEventListener("click", function () { go(cur - 1, true); });
+    playBtn.addEventListener("click", function () { playing ? stop() : start(); });
+    stage.parentNode.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(cur + 1, true); if (e.key === "ArrowRight") go(cur - 1, true); });
+    var x0 = null;
+    stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    stage.addEventListener("pointerup", function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(dx < 0 ? cur + 1 : cur - 1, true); });
+    stage.addEventListener("mouseenter", function () { if (playing) { clearInterval(timer); } });
+    stage.addEventListener("mouseleave", function () { if (playing) { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 9000); } });
+    go(0);
+    stop();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+  })();
+
+  document.querySelectorAll(".copy[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-copy"), old = b.textContent;
+      var done = function () { b.textContent = "کپی شد"; setTimeout(function () { b.textContent = old; }, 1600); };
+      try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
+    });
+  });
+  if (CONFIG.email) {
+    document.getElementById("mailVal").textContent = CONFIG.email;
+    var mc = document.getElementById("mailCopy"); mc.hidden = false; mc.setAttribute("data-copy", CONFIG.email);
+    mc.addEventListener("click", function () {
+      var done = function () { mc.textContent = "کپی شد"; setTimeout(function () { mc.textContent = "کپی ایمیل"; }, 1600); };
+      try { navigator.clipboard.writeText(CONFIG.email).then(done, function () {}); } catch (e) {}
+    });
+  }
+  if (CONFIG.posterImage) {
+    var pf = document.getElementById("pframe"); pf.textContent = ""; pf.classList.add("filled");
+    var pi = document.createElement("img"); pi.src = CONFIG.posterImage; pi.alt = "پوستر دومین همایش تعیین‌کننده‌های دیجیتال سلامت"; pf.appendChild(pi);
+  }
+
+  (function () {
+    var f = document.getElementById("pframe"), art = document.getElementById("posterArt");
+    if (!f || !art) return;
+    var fit = function () { art.style.transform = "scale(" + (f.clientWidth / 840) + ")"; };
+    fit(); window.addEventListener("resize", fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(f);
+  })();
+
+  // ---- Hero figure: a loose, gapped network that gathers into an apple (health) and drifts apart again. ----
+  (function () {
+    var svg = document.getElementById("heroNet"); if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var AP = [[200,78],[150,60],[110,78],[82,118],[78,168],[95,216],[125,254],[160,274],[200,264],[240,274],[275,254],[305,216],[322,168],[318,118],[290,78],[250,60],
+              [200,128],[145,125],[255,125],[125,185],[200,180],[275,185],[165,235],[235,235],[268,22]];
+    var GOLD = {0:1,2:1,4:1,6:1,8:1,10:1,12:1,14:1,16:1,19:1,21:1,24:1};
+    var E = [];
+    for (var i = 0; i < 16; i++) E.push([i, (i + 1) % 16, 0]);
+    [[0,16],[1,17],[15,18],[16,17],[16,18],[2,17],[14,18],[17,19],[18,21],[3,19],[4,19],[13,21],[12,21],[19,20],[21,20],[16,20],[17,20],[18,20],[5,19],[11,21],[5,22],[11,23],[19,22],[21,23],[20,22],[20,23],[6,22],[10,23],[7,22],[9,23],[8,22],[8,23]]
+      .forEach(function (e) { E.push([e[0], e[1], 1]); });
+    function rnd(k) { var x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    // loose layout: spread out, so long links fade (the gap) and the left side stays denser than the right
+    var SC = AP.map(function (pt, k) {
+      var x = 200 + (pt[0] - 200) * 1.4 + (rnd(k + 1) - 0.5) * 56 + (pt[0] > 200 ? 28 : -10);
+      var y = 150 + (pt[1] - 150) * 1.3 + (rnd(k + 9) - 0.5) * 60;
+      return [Math.max(38, Math.min(362, x)), Math.max(14, Math.min(286, y))];
+    });
+    var gE = document.getElementById("hEdges"), gN = document.getElementById("hNodes"), leaf = document.getElementById("hLeaf");
+    var lines = E.map(function (e) {
+      var l = document.createElementNS(NS, "line");
+      l.setAttribute("stroke", e[2] ? "#FFD66B" : "#F2F6F8"); l.setAttribute("stroke-width", e[2] ? "1.3" : "1.6"); l.setAttribute("stroke-linecap", "round");
+      gE.appendChild(l); return l;
+    });
+    var dots = AP.map(function (pt, k) {
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("r", k >= 16 && k !== 24 ? "4.5" : "5.5"); c.setAttribute("fill", GOLD[k] ? "#FFD66B" : "#EEF3F5");
+      gN.appendChild(c); return c;
+    });
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    var cur = [];
+    function draw(p, time) {
+      for (var k = 0; k < AP.length; k++) {
+        var d = ((k * 37) % 100) / 100 * 0.35;
+        var q = ease(clamp((p - d) / 0.65));
+        var fx = Math.sin(time * 0.0011 + k * 1.7) * 5 * (1 - q), fy = Math.cos(time * 0.0009 + k * 2.3) * 5 * (1 - q);
+        var x = SC[k][0] + (AP[k][0] - SC[k][0]) * q + fx, y = SC[k][1] + (AP[k][1] - SC[k][1]) * q + fy;
+        cur[k] = [x, y]; dots[k].setAttribute("cx", x.toFixed(1)); dots[k].setAttribute("cy", y.toFixed(1));
+      }
+      E.forEach(function (e, n) {
+        var a = cur[e[0]], b = cur[e[1]], L = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        var o = clamp(1 - (L - 62) / 100) * (e[2] ? 0.8 : 0.75);
+        var l = lines[n]; l.setAttribute("x1", a[0].toFixed(1)); l.setAttribute("y1", a[1].toFixed(1)); l.setAttribute("x2", b[0].toFixed(1)); l.setAttribute("y2", b[1].toFixed(1)); l.setAttribute("stroke-opacity", o.toFixed(2));
+      });
+      leaf.setAttribute("opacity", clamp((p - 0.7) / 0.3).toFixed(2));
+    }
+    var PERIOD = 12000, start = Date.now();
+    function tick() {
+      var ms = (Date.now() - start) % PERIOD, t = ms / 1000, p;
+      if (t < 2.5) p = 0; else if (t < 5.5) p = (t - 2.5) / 3; else if (t < 9) p = 1; else p = 1 - (t - 9) / 3;
+      draw(p, ms);
+    }
+    tick(); setInterval(tick, 33);
+  })();
+
+  // ---- Abstract form download (Word file embedded in the page) ----
+  var FORM_B64 = "";
+  (function () {
+    var btn = document.getElementById("dlForm"), msg = document.getElementById("dlMsg");
+    if (!btn) return;
+    function say(t) { msg.textContent = t; }
+    btn.addEventListener("click", async function () {
+      say("");
+      try {
+        var dl = null;
+        try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { dl = null; }
+        if (!dl) {
+          if (CONFIG.formUrl) { var d = document.createElement("a"); d.href = CONFIG.formUrl; d.download = "DDOH-abstract-form.docx"; document.body.appendChild(d); d.click(); d.remove(); say("دانلود فرم شروع شد."); return; }
+          try {
+            var b0 = atob(FORM_B64), a0 = new Uint8Array(b0.length);
+            for (var j = 0; j < b0.length; j++) a0[j] = b0.charCodeAt(j);
+            var url = URL.createObjectURL(new Blob([a0], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }));
+            var a = document.createElement("a");
+            a.href = url; a.download = "فرم_ارسال_چکیده_همایش.docx";
+            document.body.appendChild(a); a.click(); a.remove();
+            say("اگر دانلود شروع نشد، به ایمیل دبیرخانه پیام بدهید.");
+          } catch (e2) { say("دانلود در این نمایش فعال نیست. به ایمیل دبیرخانه پیام بدهید."); }
+          return;
+        }
+        var bin = atob(FORM_B64), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        var r = await dl.save({ filename: "فرم_ارسال_چکیده_همایش.docx", data: arr });
+        if (r && r.status === "saved") say("فرم ذخیره شد.");
+      } catch (e) {
+        if (e && e.code === "declined") say("ذخیره لغو شد.");
+        else say("دانلود انجام نشد (" + ((e && (e.code || e.message)) || "unknown") + "). به ایمیل دبیرخانه پیام بدهید.");
+      }
+    });
+  })();
+
+  // ---- Contact form -> Formspree (delivers to the secretariat inbox) ----
+  (function () {
+    var f = document.getElementById("msgForm"), out = document.getElementById("msgOut"), btn = document.getElementById("msgBtn");
+    f.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      btn.disabled = true; out.className = ""; out.textContent = "در حال ارسال…";
+      try {
+        var res = await fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.status);
+        f.reset(); out.className = "ok"; out.textContent = "پیام شما ارسال شد. از تماس شما سپاسگزاریم.";
+      } catch (err) {
+        out.className = "bad"; out.textContent = "پیام ارسال نشد. دوباره تلاش کنید یا به " + CONFIG.email + " ایمیل بزنید.";
+      }
+      btn.disabled = false;
+    });
+  })();
+  (function () {
+    var h = location.hostname, el = document.getElementById("posterSite");
+    if (el && h && !/claude|localhost|^[0-9.]+$/.test(h)) { el.textContent = h; el.style.direction = "ltr"; el.style.unicodeBidi = "isolate"; }
+  })();
+
+  function fa(n) { return Number(n).toLocaleString("fa-IR", { useGrouping: false }); }
+  (function () {
+    var t = new Date(CONFIG.eventStart).getTime();
+    var box = document.getElementById("countdown");
+    if (!box || isNaN(t)) return;
+    var ids = ["cd-d", "cd-h", "cd-m", "cd-s"];
+    var tick = function () {
+      var left = t - Date.now();
+      if (left <= 0) { box.style.display = "none"; return; }
+      var v = [Math.floor(left / 864e5), Math.floor(left % 864e5 / 36e5), Math.floor(left % 36e5 / 6e4), Math.floor(left % 6e4 / 1e3)];
+      for (var k = 0; k < 4; k++) document.getElementById(ids[k]).textContent = fa(v[k]);
+    };
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
