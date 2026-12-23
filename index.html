@@ -250,6 +250,11 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 
 .vid ol { margin: 16px 0 22px; padding-inline-start: 24px; list-style: persian; }
 .vid li { margin-bottom: 4px; }
 .vid li::marker { color: var(--gold-ink); font-weight: 800; }
+.teaser { margin: 26px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.teaser video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #0B2E44; }
+.teaser figcaption { padding: 16px 22px 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.teaser b { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--brand); }
+.teaser + .vid { margin-top: 20px; }
 .vgrid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 16px; display: flex; flex-direction: column; }
 .vcard video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 10px; background: #F5F9F9; }
@@ -486,6 +491,10 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     <span class="eyebrow">ویدئوها و کارت‌های آموزشی</span>
     <h2>سلامت دیجیتال را بشناسید</h2>
     <p class="lead">ویدئوها و پیام‌های کوتاه آموزشی درباره تعیین‌کننده‌های دیجیتال سلامت، به‌عنوان مقدمه‌ای بر موضوع همایش.</p>
+    <figure class="teaser">
+      <video controls playsinline preload="none" width="1280" height="720" aria-label="تیزر همایش تعیین‌کننده‌های دیجیتال سلامت" poster="assets/teaser-poster.jpg" src="videos/ddoh-teaser.mp4"></video>
+      <figcaption><b>تیزر همایش</b><span>شش پرسش درباره سلامت دیجیتال، در ۱:۲۲ دقیقه. این ویدئو گفتار ندارد و با موسیقی پخش می‌شود.</span></figcaption>
+    </figure>
     <div class="vid">
       <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video-1-poster.jpg" src="videos/ddoh-video-1.mp4" aria-label="ویدئوی آموزشی چطور چکیده بفرستیم"></video>
       <div class="vtx">
