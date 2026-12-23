@@ -250,6 +250,14 @@ h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 
 .vid ol { margin: 16px 0 22px; padding-inline-start: 24px; list-style: persian; }
 .vid li { margin-bottom: 4px; }
 .vid li::marker { color: var(--gold-ink); font-weight: 800; }
+.vgrid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 12px 16px; display: flex; flex-direction: column; }
+.vcard video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; border-radius: 10px; background: #F5F9F9; }
+.vcard h3 { margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.5; color: var(--brand); }
+.vcard p { margin-top: 4px; font-size: 15px; line-height: 1.8; }
+.vcard .vdur { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 700; color: var(--gold-ink); }
+@media (max-width: 960px) { .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .vgrid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; gap: 14px; } .vcard { flex: 0 0 min(264px, 78%); scroll-snap-align: start; } }
 @media (max-width: 700px) { .vid { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px; } .vid video { max-width: 320px; margin-inline: auto; } }
 
 /* learning cards slideshow */
@@ -475,9 +483,9 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
   </section>
 
   <section id="learn">
-    <span class="eyebrow">کارت‌های آموزشی</span>
+    <span class="eyebrow">ویدئوها و کارت‌های آموزشی</span>
     <h2>سلامت دیجیتال را بشناسید</h2>
-    <p class="lead">پیام‌های کوتاه آموزشی درباره تعیین‌کننده‌های دیجیتال سلامت، به‌عنوان مقدمه‌ای بر موضوع همایش.</p>
+    <p class="lead">ویدئوها و پیام‌های کوتاه آموزشی درباره تعیین‌کننده‌های دیجیتال سلامت، به‌عنوان مقدمه‌ای بر موضوع همایش.</p>
     <div class="vid">
       <video controls playsinline preload="none" width="1080" height="1920" poster="assets/video-1-poster.jpg" src="videos/ddoh-video-1.mp4" aria-label="ویدئوی آموزشی چطور چکیده بفرستیم"></video>
       <div class="vtx">
@@ -485,9 +493,35 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
         <p>راهنمای پنج‌مرحله‌ای ارسال چکیده در دو دقیقه، با صدای دکتر فاطمه زارعی، دبیر علمی همایش.</p>
         <ol><li>دریافت فرم از سایت</li><li>تکمیل مشخصات و انتخاب محور</li><li>نوشتن چکیده در چهار بخش، حداکثر ۳۰۰ کلمه</li><li>ارسال فایل PDF به ایمیل دبیرخانه</li><li>دریافت نتیجه داوری</li></ol>
         <a class="btn on-surface" href="#call">رفتن به بخش ارسال چکیده</a>
-        <p class="note">ویدئوهای آموزشی بعدی به‌زودی در همین بخش قرار می‌گیرد.</p>
       </div>
     </div>
+    <div class="vgrid">
+      <article class="vcard">
+        <video controls playsinline preload="none" width="1080" height="1920" aria-label="ویدئو: تعیین‌کننده‌های دیجیتال سلامت چیست؟" poster="assets/video-2-poster.jpg" src="videos/ddoh-video-2.mp4"></video>
+        <h3>تعیین‌کننده‌های دیجیتال سلامت چیست؟</h3>
+        <p>چرا یک اپلیکیشن برای یک نفر مفید است و برای دیگری نه.</p>
+        <span class="vdur">۱:۳۲ دقیقه</span>
+      </article>
+      <article class="vcard">
+        <video controls playsinline preload="none" width="1080" height="1920" aria-label="ویدئو: شکاف دیجیتال: چه کسانی جا می‌مانند؟" poster="assets/video-3-poster.jpg" src="videos/ddoh-video-3.mp4"></video>
+        <h3>شکاف دیجیتال: چه کسانی جا می‌مانند؟</h3>
+        <p>سه نمونه از زندگی روزمره و راه‌هایی برای کم کردن این فاصله.</p>
+        <span class="vdur">۱:۲۶ دقیقه</span>
+      </article>
+      <article class="vcard">
+        <video controls playsinline preload="none" width="1080" height="1920" aria-label="ویدئو: سواد سلامت دیجیتال در زندگی روزمره" poster="assets/video-4-poster.jpg" src="videos/ddoh-video-4.mp4"></video>
+        <h3>سواد سلامت دیجیتال در زندگی روزمره</h3>
+        <p>چهار پرسش، پیش از باور کردن هر پیام سلامت.</p>
+        <span class="vdur">۱:۳۷ دقیقه</span>
+      </article>
+      <article class="vcard">
+        <video controls playsinline preload="none" width="1080" height="1920" aria-label="ویدئو: وقتی هوش مصنوعی سوگیری دارد" poster="assets/video-5-poster.jpg" src="videos/ddoh-video-5.mp4"></video>
+        <h3>وقتی هوش مصنوعی سوگیری دارد</h3>
+        <p>سوگیری الگوریتمی چیست و چطور می‌شود آن را کم کرد.</p>
+        <span class="vdur">۱:۳۴ دقیقه</span>
+      </article>
+    </div>
+    <p class="note">با صدای دکتر فاطمه زارعی، دبیر علمی همایش. همه ویدئوها زیرنویس فارسی دارند.</p>
     <div class="show" role="region" aria-roledescription="carousel" aria-label="کارت‌های آموزشی">
       <div class="stage" id="stage" aria-live="polite"></div>
       <div class="ctrls">
@@ -1020,6 +1054,11 @@ footer .flogos img { max-width: 100%; max-height: 76px; display: block; }
     };
     tick(); setInterval(tick, 1000);
   })();
+</script>
+<script>
+document.addEventListener("play", function (e) {
+  document.querySelectorAll("#learn video").forEach(function (v) { if (v !== e.target) v.pause(); });
+}, true);
 </script>
 </body>
 </html>
